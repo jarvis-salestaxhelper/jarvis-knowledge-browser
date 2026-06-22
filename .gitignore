@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# content dir is generated at build time
+# content/
+# Uncomment above to exclude content from git; currently we commit it for Vercel
