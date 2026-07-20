@@ -41,7 +41,7 @@ console.log('=== Syncing workspace content ===');
 // Blogs
 copyFiles(`${WORKSPACE}/marketing/blog-*.md`, `${CONTENT_DIR}/blogs`, 'blogs');
 
-// Strategy files
+// Strategy files — top-level marketing/ dir
 const strategyFiles = [
   `${WORKSPACE}/marketing/STH-Marketing-Strategy-*.md`,
   `${WORKSPACE}/marketing/STL-Marketing-Strategy-*.md`,
@@ -53,6 +53,12 @@ const strategyFiles = [
 for (const glob of strategyFiles) {
   copyFiles(glob, `${CONTENT_DIR}/strategy`, 'strategy');
 }
+
+// Strategy subdir (Deep-Research, case rulings, etc.)
+copyFiles(`${WORKSPACE}/marketing/strategy/*.md`, `${CONTENT_DIR}/strategy`, 'strategy/subdir');
+
+// Case rulings subdir
+copyFiles(`${WORKSPACE}/marketing/strategy/case-rulings/*.md`, `${CONTENT_DIR}/strategy`, 'case-rulings');
 
 // Other marketing (non-blog, non-strategy)
 const allMarketing = execSync(`ls ${WORKSPACE}/marketing/*.md 2>/dev/null || true`, { encoding: 'utf8' })
